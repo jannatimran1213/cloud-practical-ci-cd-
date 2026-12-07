@@ -1,9 +1,10 @@
 name: University Website CI
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
- 
+
 jobs:
   build:
     name: Build and Validate
@@ -11,16 +12,16 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
- 
+
       - name: Verify Website File
         run: test -f index.html
- 
+
       - name: Validate HTML Structure
         run: |
           grep -qi "<html" index.html
           grep -qi "</html>" index.html
           echo "Basic HTML structure is valid"
- 
+
   test:
     name: Run Website Tests
     needs: build
@@ -28,7 +29,7 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
- 
+
       - name: Test Required Content
         run: |
           grep -qi "University Portal" index.html
