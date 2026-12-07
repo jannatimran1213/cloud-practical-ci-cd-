@@ -1,0 +1,6 @@
+fetch('config.yaml')
+  .then(response => response.text())
+  .then(yamlText => {
+    const data = jsyaml.load(yamlText);
+    console.log(data);
+  });
